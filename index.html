@@ -1,0 +1,161 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zach Grant Graphics Reel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a broadcast graphics reel for a hiring producer
+   IDEA a control-room multiview: every graphic plays in its own monitor with a tally label
+   PICTURE the full animation reel playing large at the top
+   COLOUR black ground, white ink, tally red for "after", grey for "before"
+   TYPE Oswald 700 display + Oswald 500 text, matching the resume
+   LAYOUT laptop: reel full width under a short title row, then a 2-3 column monitor grid; phone: one column */
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--mute:#a7a7a7;--line:#262626;--panel:#0d0d0d;--tally:#ff3b2f;--before:#6b6b6b}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.5 Oswald,"Arial Narrow",Arial,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px}
+h1{font-weight:700;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.01em;margin:0}
+.sub{color:var(--mute);font-size:17px;margin:6px 0 0;max-width:60ch}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{color:var(--ink);text-decoration:none;border:1px solid #444;padding:8px 14px;font-weight:500;white-space:nowrap}
+.links a:hover{border-color:var(--ink)}
+.hero{position:relative;background:#050505;border:1px solid var(--line)}
+.hero video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#000}
+.tag{position:absolute;top:12px;left:12px;background:var(--tally);color:#fff;font-weight:700;font-size:13px;padding:3px 9px;letter-spacing:.02em}
+.cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;padding:12px 16px;border-top:1px solid var(--line)}
+.cap b{font-size:20px;font-weight:700}
+.cap span{color:var(--mute)}
+h2{font-weight:700;font-size:28px;margin:0 0 4px}
+.lede{color:var(--mute);margin:0 0 20px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.mon{background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column}
+.screen{position:relative;background:#000}
+.screen video,.screen img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#000}
+.screen.tall video{aspect-ratio:4/5}
+.body{padding:12px 14px 16px;display:flex;flex-direction:column;gap:6px}
+.body h3{font-weight:700;font-size:20px;line-height:1.15;margin:0}
+.body p{margin:0;color:#d9d9d9;font-size:15px}
+.chg{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin-top:4px;font-size:15px}
+.chg dt{font-weight:700;font-size:12px;padding:2px 7px;align-self:start;margin-top:2px}
+.chg dt.b{background:var(--before);color:#fff}
+.chg dt.a{background:var(--tally);color:#fff}
+.chg dd{margin:0;color:#d9d9d9}
+.tools{color:var(--mute);font-size:13px}
+.pair{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:820px){.pair{grid-template-columns:minmax(0,1fr)}}
+footer{color:var(--mute);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+footer a{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){video{animation:none}}
+</style>
+</head><body>
+
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Zach Grant · Graphics Reel</h1>
+      <p class="sub">Broadcast graphics, stingers, wipes and AI-built show packages for Hold The Phone and Almost Friday Media. Each clip notes what changed from the earlier version.</p>
+    </div>
+    <div class="links">
+      <a href="https://zachagrant.me/portfolio">Portfolio</a>
+      <a href="https://www.linkedin.com/in/zachagrant/">LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="hero">
+      <video src="media/reel.mp4" autoplay muted loop playsinline controls preload="auto" poster=""></video>
+      <span class="tag">PROGRAM</span>
+      <div class="cap"><b>The new animation package</b><span>Stinger, overlays, matchup cards and game graphics, one continuous reel</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Before and after: the 3D stinger</h2>
+    <p class="lede">The clearest version change in the package. The original 2D transition was rebuilt as a real 3D logo.</p>
+    <div class="pair">
+      <div class="mon">
+        <div class="screen"><video src="media/stinger_sbs.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+        <div class="body">
+          <h3>Side by side: old vs new stinger</h3>
+          <dl class="chg">
+            <dt class="b">BEFORE</dt><dd>Flat 2D logo transition, no depth or lighting.</dd>
+            <dt class="a">AFTER</dt><dd>Round HTP logo modeled and lit in Blender with an edge glow, finished in After Effects, with cut points set for the ATEM switcher.</dd>
+          </dl>
+          <span class="tools">Blender · After Effects · ATEM</span>
+        </div>
+      </div>
+      <div style="display:grid;gap:18px">
+        <div class="mon">
+          <div class="screen"><video src="media/stinger_ba.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+          <div class="body"><h3>Back to back</h3><p>The old stinger plays first, then the new one.</p></div>
+        </div>
+        <div class="mon">
+          <div class="screen"><video src="media/stinger_show.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+          <div class="body"><h3>Live over the show</h3><p>The finished stinger cutting between cameras on an episode.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Wipes, cards and show moments</h2>
+    <p class="lede">Branded transitions, data cards and one-off moments, all in the HTP package.</p>
+    <div class="grid" id="more"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Game graphics</h2>
+    <p class="lede">Built from the show's real Photoshop templates with live BetMGM odds, then animated element by element so editors and the switcher get broadcast-ready layers.</p>
+    <div class="grid" id="games"></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <span>Zach Grant · Producer / Director / AI Creative · Los Angeles</span>
+    <span>zgrant030@gmail.com · <a href="https://zachagrant.me">zachagrant.me</a></span>
+  </div>
+</footer>
+
+<script>
+{
+const games=[
+  {v:"matchup",t:"Game matchup bar",d:"SEA @ DEN, shown in the show layout.",b:"Static Photoshop card exported as one flat image.",a:"Bar opens, logos punch in and the @ slams down; each element is its own transparent layer."},
+  {v:"pick",t:"The pick",d:"DEN +2.5, with odds from BetMGM.",b:"Pick added by hand in Photoshop after the show.",a:"Unpicked side greys out and THE PICK tab stamps down, built automatically as the hosts call it."},
+  {v:"sneaky",t:"Segment title: Sneaky Props",d:"In, loop twice, out, over a live camera switch.",b:"Static PNG title.",a:"Letters slam in and loop seamlessly, with cut points marked for the editor."},
+  {v:"chalk",t:"6-leg parlay chalkboard",d:"Week 9 leg card: Saints moneyline.",b:"Parlay legs read off a list.",a:"Each leg lands on an animated chalkboard in team colours, built in one command."},
+  {img:"ticker",t:"Live lower ticker",d:"Scores and stats from the previous or upcoming week with sponsor-based BetMGM odds.",a:"Generated automatically from verified stats and live odds, ready for the live show."}
+];
+const more=[
+  {v:"wipes",t:"3D football wipes",d:"A real 3D football built in Blender carries the Subscribe band and host handles across frame.",tools:"Blender · After Effects"},
+  {v:"h2h",t:"Head-to-head wipe and card",d:"Team panels collide, VS flips to the HTP logo, and the card builds stat by stat.",b:"Generic matchup template.",a:"Branded card with uniform cutouts and stat bars, entered through its own wipe."},
+  {v:"underdogs",t:"Streak card: prime-time underdogs",d:"Full-screen wipe over the 3-camera layout; tiles land game by game as the host lists them.",a:"Built from verified game results, so every tile on screen is accurate."},
+  {v:"k90",t:"90K subscriber celebration",d:"Plays automatically on the studio TVs the moment the channel hits the milestone."},
+  {v:"endscreen",t:"YouTube end screen",d:"20-second animated end screen for HTP episodes."},
+  {v:"smoke",t:"TNF smoke reveal",d:"Player cutout with rising smoke for a Thursday Night Football graphic."},
+  {v:"afdrip",t:"Almost Friday Podcast transition",d:"Drip transition from the AF Pod package, rebuilt from the illustrator's artwork.",tools:"Blender · After Effects"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const card=c=>`<div class="mon"><div class="screen">${c.img?`<img src="media/${c.img}.png" alt="${esc(c.t)}">`:`<video src="media/${c.v}.mp4" muted loop playsinline preload="metadata"></video>`}</div><div class="body"><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p>${(c.b||c.a)?`<dl class="chg">${c.b?`<dt class="b">BEFORE</dt><dd>${esc(c.b)}</dd>`:""}${c.a?`<dt class="a">${c.b?"AFTER":"NOW"}</dt><dd>${esc(c.a)}</dd>`:""}</dl>`:""}${c.tools?`<span class="tools">${esc(c.tools)}</span>`:""}</div></div>`;
+document.getElementById("games").innerHTML=games.map(card).join("");
+document.getElementById("more").innerHTML=more.map(card).join("");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const vids=[...document.querySelectorAll(".grid video, .pair video")];
+if(reduce){vids.forEach(v=>{v.removeAttribute("autoplay");v.controls=true;v.pause()})}
+else if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{v.controls=true})}else v.pause()}),{threshold:.35});
+  vids.forEach(v=>io.observe(v));
+}else vids.forEach(v=>{v.controls=true});
+}
+</script>
+</body></html>
