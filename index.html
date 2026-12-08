@@ -42,7 +42,7 @@ h2{font-weight:700;font-size:28px;margin:0 0 4px}
 .chg dt.a{background:var(--tally);color:#fff}
 .chg dd{margin:0;color:#d9d9d9}
 .tools{color:var(--mute);font-size:13px}
-.pair{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
 @media(max-width:820px){.pair{grid-template-columns:minmax(0,1fr)}}
 footer{color:var(--mute);border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
@@ -81,8 +81,10 @@ footer a{color:var(--ink)}
     <div class="pair">
       <div class="mon">
         <div class="screen"><img src="media/control_htp.png" alt="Hold The Phone live graphics control page with preview and program monitors"></div>
+        <div class="body"><h3>Hold The Phone</h3><p>Game picks, parlays, TD scorers, lower thirds, matchups and grid cards, with what the hosts just said waiting under Heard on Air.</p></div>
       </div>
       <div class="mon">
+        <div class="screen"><img src="media/control_netters.png" alt="Empty Netters live graphics control page with rundown headlines"></div>
         <div class="body">
           <h3>Preview, then send to OBS</h3>
           <p>Pick a graphic (game pick, parlay, TD scorer, lower third, matchup or grid card), fill it in or tap one the live transcriber heard on air, check it in Preview, and send it to Program.</p>
@@ -90,7 +92,7 @@ footer a{color:var(--ink)}
             <dt class="b">BEFORE</dt><dd>Graphics built in Photoshop after the show, then placed by an editor.</dd>
             <dt class="a">AFTER</dt><dd>Fired live during the show, with lines from BetMGM. The same HTML templates render to ProRes and PNG for post.</dd>
           </dl>
-          <p>Netters runs its own version for rundown headlines and sponsored lower thirds, with a Next button that steps through the rundown.</p>
+          <p><b>Empty Netters</b> (right): the episode rundown loads as tap-to-fire headlines for the sponsored lower thirds, and Next steps through the show in order.</p>
           <span class="tools">HTML · JavaScript · Python · OBS · Claude Code</span>
         </div>
       </div>
