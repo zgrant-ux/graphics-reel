@@ -32,7 +32,7 @@ h2{font-weight:700;font-size:28px;margin:0 0 4px}
 .mon{background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column}
 .screen{position:relative;background:#000}
 .screen video,.screen img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#000}
-.screen.tall video{aspect-ratio:4/5}
+.screen.tall video{aspect-ratio:9/16;max-height:560px;margin:0 auto;width:auto;max-width:100%}
 .body{padding:12px 14px 16px;display:flex;flex-direction:column;gap:6px}
 .body h3{font-weight:700;font-size:20px;line-height:1.15;margin:0}
 .body p{margin:0;color:#d9d9d9;font-size:15px}
@@ -55,7 +55,7 @@ footer a{color:var(--ink)}
   <div class="wrap">
     <div>
       <h1>Zach Grant · Graphics Reel</h1>
-      <p class="sub">Broadcast graphics, stingers, wipes and AI-built show packages for Hold The Phone and Almost Friday Media. Each clip notes what changed from the earlier version.</p>
+      <p class="sub">Broadcast graphics, stingers, wipes and AI-built show packages for Hold The Phone, Empty Netters and the Almost Friday Podcast. Each clip notes what changed from the earlier version.</p>
     </div>
     <div class="links">
       <a href="https://zachagrant.me/portfolio">Portfolio</a>
@@ -106,9 +106,49 @@ footer a{color:var(--ink)}
 
 <section class="band" style="padding-top:0">
   <div class="wrap">
+    <h2>Live HTML graphics engine</h2>
+    <p class="lede">The control page I built to run live graphics for Hold The Phone and Empty Netters from one browser tab.</p>
+    <div class="pair">
+      <div class="mon">
+        <div class="screen"><img src="media/control_htp.png" alt="Hold The Phone live graphics control page with preview and program monitors"></div>
+      </div>
+      <div class="mon">
+        <div class="body">
+          <h3>Preview, then send to OBS</h3>
+          <p>Pick a graphic (game pick, parlay, TD scorer, lower third, matchup or grid card), fill it in or tap one the live transcriber heard on air, check it in Preview, and send it to Program.</p>
+          <dl class="chg">
+            <dt class="b">BEFORE</dt><dd>Graphics built in Photoshop after the show, then placed by an editor.</dd>
+            <dt class="a">AFTER</dt><dd>Fired live during the show, with lines from BetMGM. The same HTML templates render to ProRes and PNG for post.</dd>
+          </dl>
+          <p>Netters runs its own version for rundown headlines and sponsored lower thirds, with a Next button that steps through the rundown.</p>
+          <span class="tools">HTML · JavaScript · Python · OBS · Claude Code</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
     <h2>Wipes, cards and show moments</h2>
     <p class="lede">Branded transitions, data cards and one-off moments, all in the HTP package.</p>
     <div class="grid" id="more"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Almost Friday Podcast package: three versions</h2>
+    <p class="lede">One YouTube package rebuilt three times: a procedural 3D build in Blender, a flat 2D rebuild from the illustrator's artwork, and a V3 set with seasonal and Full Cave variants.</p>
+    <div class="grid" id="afpod"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Empty Netters</h2>
+    <p class="lede">Event branding, sponsored lower thirds, loops and social cuts for the NHL show.</p>
+    <div class="grid" id="netters"></div>
   </div>
 </section>
 
@@ -140,15 +180,37 @@ const more=[
   {v:"wipes",t:"3D football wipes",d:"A real 3D football built in Blender carries the Subscribe band and host handles across frame.",tools:"Blender · After Effects"},
   {v:"h2h",t:"Head-to-head wipe and card",d:"Team panels collide, VS flips to the HTP logo, and the card builds stat by stat.",b:"Generic matchup template.",a:"Branded card with uniform cutouts and stat bars, entered through its own wipe."},
   {v:"underdogs",t:"Streak card: prime-time underdogs",d:"Full-screen wipe over the 3-camera layout; tiles land game by game as the host lists them.",a:"Built from verified game results, so every tile on screen is accurate."},
+  {v:"ewl_overlay",t:"Animated show overlay",d:"Early Week Leans overlay with grass sway, light sweeps and a breathing glow; loops seamlessly.",b:"Static show frame.",a:"Fully animated overlay that loops under the whole show."},
+  {v:"ewl_card",t:"Early Week Leans matchup card",d:"Side-box matchup card animated layer by layer, one per game on the slate."},
+  {v:"handles",t:"Host handles wipe",d:"3D football carries each host's @ handle across frame.",b:"Version 1 with smaller, lower-res handles.",a:"Version 2 with cleaner handles and timing."},
   {v:"k90",t:"90K subscriber celebration",d:"Plays automatically on the studio TVs the moment the channel hits the milestone."},
   {v:"endscreen",t:"YouTube end screen",d:"20-second animated end screen for HTP episodes."},
   {v:"smoke",t:"TNF smoke reveal",d:"Player cutout with rising smoke for a Thursday Night Football graphic."},
   {v:"afdrip",t:"Almost Friday Podcast transition",d:"Drip transition from the AF Pod package, rebuilt from the illustrator's artwork.",tools:"Blender · After Effects"}
 ];
+const afpod=[
+  {v:"af3d_intro",t:"V1: 3D YouTube intro",d:"Procedural 3D goo intro, simulated and rendered in Blender.",a:"First version: full 3D build with lighting and simulation.",tools:"Blender"},
+  {v:"af3d_splat",t:"V1: 3D splat transition",d:"Goo splat transition from the 3D package.",tools:"Blender"},
+  {v:"af2d_intro",t:"V2: flat 2D intro",d:"Rebuilt flat from the illustrator's artwork with rigged, animated characters.",b:"3D goo look that didn't match the show's illustrated brand.",a:"Flat 2D style matched to the illustrator's art, lighter to render and easier to update.",tools:"After Effects · Blender"},
+  {v:"af2d_end",t:"V2: YouTube end card",d:"Animated end card from the 2D rebuild."},
+  {v:"afv3_cave",t:"V3: Full Cave intro",d:"V3 adds a Full Cave variant that fills the frame.",b:"One version of each element.",a:"A full set per theme, with Full Cave and no-date versions for evergreen uploads."},
+  {v:"afv3_halloween",t:"V3: Halloween theme",d:"Seasonal re-skin of the same intro."},
+  {v:"afv3_christmas",t:"V3: Christmas theme",d:"Holiday version for December episodes."},
+  {v:"afv3_wordmark",t:"V3: wordmark transition",d:"Blue-theme wordmark transition from the V3 set."}
+];
+const netters=[
+  {v:"netters_flip",t:"Netters Classic 3D logo flip",d:"Animated event logo for the 2026 Wisconsin Netters Classic, with a 3D flip and shine."},
+  {v:"netters_classic",tall:1,t:"Netters Classic social cut",d:"Vertical recap with word-by-word captions and the animated event logo."},
+  {v:"netters_lower",t:"Sponsored lower third",d:"Topic lower third presented by BetMGM, generated from the episode rundown."},
+  {v:"netters_loop",t:"Show loop",d:"Seamless animated loop for the stream."},
+  {v:"netters_wipe",t:"Love Island wipe",d:"Custom one-off transition for a crossover segment."}
+];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const card=c=>`<div class="mon"><div class="screen">${c.img?`<img src="media/${c.img}.png" alt="${esc(c.t)}">`:`<video src="media/${c.v}.mp4" muted loop playsinline preload="metadata"></video>`}</div><div class="body"><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p>${(c.b||c.a)?`<dl class="chg">${c.b?`<dt class="b">BEFORE</dt><dd>${esc(c.b)}</dd>`:""}${c.a?`<dt class="a">${c.b?"AFTER":"NOW"}</dt><dd>${esc(c.a)}</dd>`:""}</dl>`:""}${c.tools?`<span class="tools">${esc(c.tools)}</span>`:""}</div></div>`;
+const card=c=>`<div class="mon"><div class="screen${c.tall?" tall":""}">${c.img?`<img src="media/${c.img}.png" alt="${esc(c.t)}">`:`<video src="media/${c.v}.mp4" muted loop playsinline preload="metadata"></video>`}</div><div class="body"><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p>${(c.b||c.a)?`<dl class="chg">${c.b?`<dt class="b">BEFORE</dt><dd>${esc(c.b)}</dd>`:""}${c.a?`<dt class="a">${c.b?"AFTER":"NOW"}</dt><dd>${esc(c.a)}</dd>`:""}</dl>`:""}${c.tools?`<span class="tools">${esc(c.tools)}</span>`:""}</div></div>`;
 document.getElementById("games").innerHTML=games.map(card).join("");
 document.getElementById("more").innerHTML=more.map(card).join("");
+document.getElementById("afpod").innerHTML=afpod.map(card).join("");
+document.getElementById("netters").innerHTML=netters.map(card).join("");
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const vids=[...document.querySelectorAll(".grid video, .pair video")];
 if(reduce){vids.forEach(v=>{v.removeAttribute("autoplay");v.controls=true;v.pause()})}
